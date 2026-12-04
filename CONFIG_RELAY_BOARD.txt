@@ -1,0 +1,61 @@
+NERD-1 CLARK - CONFIGURAZIONE RELAY BOARD RS485
+========================================
+
+Configurazione standard:
+Slave ID: 10 (0x0A)
+Factory ID: 255 (0xFF)
+Baud rate: 9600
+Serial: 8N1
+Protocollo: Modbus RTU
+
+Collegare una sola relay board alla volta.
+
+1. VERIFICA PORTA USB
+
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+
+2. LETTURA INDIRIZZO ATTUALE
+
+python3 - <<'PY'
+import serial
+
+with serial.Serial('/dev/ttyACM0', 9600, timeout=1) as s:
+    s.reset_input_buffer()
+    s.write(bytes.fromhex('00 03 00 00 00 01 85 DB'))
+    s.flush()
+    print("RX:", s.read(32).hex(' ').upper())
+PY
+
+Risposta indirizzo di fabbrica:
+RX: 00 03 02 00 FF C5 C4
+
+3. IMPOSTAZIONE INDIRIZZO 10
+
+python3 - <<'PY'
+import serial
+
+with serial.Serial('/dev/ttyACM0', 9600, timeout=1) as s:
+    s.reset_input_buffer()
+    s.write(bytes.fromhex('00 10 00 00 00 01 02 00 0A 2B C7'))
+    s.flush()
+    print("RX:", s.read(32).hex(' ').upper())
+PY
+
+4. VERIFICA COMUNICAZIONE
+
+mbpoll -1 -m rtu -b 9600 -P none -a 10 -0 -r 0 -c 1 -t 0 /dev/ttyACM0
+
+Risposta attesa:
+[0]: 0
+
+5. VERIFICA PERSISTENZA
+
+Spegnere e riaccendere la relay board.
+Ripetere il comando del punto 4.
+
+NOTE:
+- Indirizzo 255 non rilevabile con scansione mbpoll standard.
+- Utilizzare indirizzo speciale 00 per la configurazione.
+- La lettura della coil 0 funziona.
+- La lettura delle altre coil e quella multipla vanno in timeout.
+- Configurazione e persistenza verificate il 02.12.2026.

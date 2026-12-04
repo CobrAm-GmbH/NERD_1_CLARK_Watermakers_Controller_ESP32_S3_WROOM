@@ -1,0 +1,26 @@
+# ESP-IDF build output
+build/
+
+# Managed dependencies
+managed_components/
+
+# Configuration backups
+sdkconfig.old
+sdkconfig.bak
+*.bak
+*.bak.*
+
+# Editors / OS
+.vscode/
+.idea/
+.theia/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local credentials
+.env
+secrets.h
+*.pem
+*.key

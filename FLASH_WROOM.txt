@@ -1,0 +1,44 @@
+NERD-1 CLARK - ESP32-S3 WROOM SENSOR NODE
+==================================
+
+Per mettere l'ESP32-S3 WROOM in modalità flash (download mode):
+1. Premi e mantieni premuto BOOT.
+2. Premi RESET.
+3. Rilascia RESET, mantenendo ancora premuto BOOT.
+4. Rilascia BOOT.
+Il LED dovrebbe diventare blu fisso.
+
+==================================
+
+ESP-IDF 5.5.4
+Target: esp32s3
+
+1. Attivazione ambiente ESP-IDF
+
+source ~/esp/v5.5.4/esp-idf/export.sh
+
+2. Apertura progetto
+
+cd ~/esp_projects/NERD_1_CLARK_Watermakers_Controller_ESP32_S3_WROOM
+
+3. Verifica porta USB
+
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+
+4. Flash firmware (compilazione se necessaria)
+
+idf.py -p /dev/ttyACM0 flash
+
+5. Monitor seriale (opzionale)
+
+idf.py -p /dev/ttyACM0 monitor
+
+Uscita dal monitor: CTRL+]
+
+6. Ricompilazione (solo se necessario)
+
+idf.py build
+
+NOTE:
+Non eseguire erase-flash.
+Verificare la porta USB prima del flash.
